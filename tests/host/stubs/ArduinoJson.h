@@ -607,8 +607,8 @@ public:
     }
 
     JsonVariant& operator=(int v) { return assignInt(v); }
-    JsonVariant& operator=(long v) { return assignInt(v); }
-    JsonVariant& operator=(JsonInteger v) { return assignInt(v); }
+    JsonVariant& operator=(long v) { return assignInt(static_cast<JsonInteger>(v)); }
+    JsonVariant& operator=(long long v) { return assignInt(static_cast<JsonInteger>(v)); }
     JsonVariant& operator=(unsigned int v) { return assignInt(static_cast<JsonInteger>(v)); }
 
     JsonVariant& operator=(float v) { return assignFloat(static_cast<double>(v)); }

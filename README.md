@@ -1,5 +1,7 @@
 # EVSE aggregation gateway (ESP32)
 
+[![CI](https://github.com/zijueyi1/evse-ble-gateway/actions/workflows/ci.yml/badge.svg)](https://github.com/zijueyi1/evse-ble-gateway/actions/workflows/ci.yml)
+
 Firmware for an ESP32-class bridge between a local EVSE (the charging point) and a
 home automation broker. The device speaks a charger-specific BLE transport on one
 side and MQTT with Home Assistant discovery on the other, so the charging point can

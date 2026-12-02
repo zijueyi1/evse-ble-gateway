@@ -239,15 +239,17 @@ rather than promised:
 | `pio run` stalls with `xtensa-esp32s3-elf-gcc` children in state `S` | seen occasionally while compiling NimBLE | kill the stuck compilers and re-run; do not delete `.pio/` |
 | `UnknownEnvNamesError: esp32s3` | the environments are named for what they build, not for a board part number | `-e esp32s3` → `-e s3-devkit`; `-e esp32dev` → `-e wroom32`; `-e esp32s3-eth` → `-e s3-eth`; `-e ota` unchanged |
 
-## Host tests and missing CI
+## Host tests and CI scope
 
 `sh tests/host/run.sh` runs four host behavioral suites (435 checks across
 `frame_codec`, `stop_guard`, `zentri_normalize`, `cmd`, `control`, `config`, and
 `log`) compiled with `clang++ -std=c++17 -Wall -Wextra -Werror -fsanitize=address,undefined`
 against minimal stubs under `tests/host/stubs/` and leaves no binaries on disk.
 
-Honest gap on the firmware target side: there is still no hosted CI enforcing
-the target properties above. They are checked by hand — build a clean tree
+Honest gap on the firmware target side: `.github/workflows/ci.yml` runs the host
+behavioral suite and builds `s3-devkit`, while multi-target builds (`wroom32`,
+`s3-eth`), the two-build `sha256` reproducibility check, and size comparisons
+against the table above are still checked locally — build a clean tree
 twice, compare `sha256`, compare the two size lines against the table. A one-shot
 script that does exactly that (`pio run -t clean`, build, read the size lines,
 compare) would catch both the interpreter problem and a reintroduced `-dirty`

@@ -111,11 +111,12 @@ outdated command fails immediately rather than building the wrong board.
   Level-9 gzip output is not byte-stable across Python builds. Expected; the sizes
   that matter do not move, and `git checkout -- include/ui/web_assets/` restores the
   canonical copies.
-- **There is no hosted CI.** `sh tests/host/run.sh` runs the host behavioral suite
-  locally under ASan/UBSan, while firmware size lines and the two-build sha256
-  check are still run by hand via `tools/build.sh`.
-  [`docs/BUILD-NOTES.md`](docs/BUILD-NOTES.md) says so in its own section rather than
-  implying otherwise.
+- **Hosted CI covers host tests and the `s3-devkit` firmware build.**
+  [`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs `sh tests/host/run.sh`
+  (ASan/UBSan) and `pio run -e s3-devkit` on every push and pull request. Multi-target
+  builds (`wroom32`, `s3-eth`), firmware size checks, and the two-build `sha256`
+  reproducibility check are still run locally via `tools/build.sh`, as documented in
+  [`docs/BUILD-NOTES.md`](docs/BUILD-NOTES.md).
 
 ## Numbers
 

@@ -1,0 +1,19 @@
+# Build products
+.pio/
+.pioenvs/
+.piolibdeps/
+
+# Editor / IDE state (keep the shared settings, drop the rest)
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+.idea/
+
+# Python leftovers from the build hooks
+__pycache__/
+*.pyc
+.tmp/
+
+# Local crash dumps pulled off a device
+.coredump-elf/
+*.coredump
